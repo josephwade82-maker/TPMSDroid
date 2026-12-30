@@ -1,0 +1,47 @@
+# Shared JSON protocol line fixtures.
+# Read by firmware/TPMSDroidReceiver/test/test_link_text.cpp and
+# app/src/test/java/com/tpmsdroid/app/protocol/SharedFixturesTest.kt.
+# Blocks are separated by blank lines. Each block has key=value lines.
+# kind is sensor or status. line is the exact JSON line (with no final newline).
+
+name=sensor minimal
+kind=sensor
+line={"type":"sensor","id":"9C1E0B62"}
+id=9C1E0B62
+
+name=sensor all fields
+kind=sensor
+line={"type":"sensor","id":"A1B2C3D4","rssi":-62,"freqMhz":315.0,"protocol":"Schrader","wheel":"FL","pressureKpa":218.0,"tempC":24.0,"batteryOk":true}
+id=A1B2C3D4
+rssi=-62
+freqMhz=315.0
+protocol=Schrader
+wheel=FL
+pressureKpa=218.0
+tempC=24.0
+batteryOk=true
+
+name=sensor temp and battery false
+kind=sensor
+line={"type":"sensor","id":"0011223344556677","tempC":-7.5,"batteryOk":false}
+id=0011223344556677
+tempC=-7.5
+batteryOk=false
+
+name=status ready
+kind=status
+line={"type":"status","cc1101Ready":true,"queueDrops":0,"bleNotifyFailures":0,"decodeRows":15,"decodeFrames":12}
+cc1101Ready=true
+queueDrops=0
+bleNotifyFailures=0
+decodeRows=15
+decodeFrames=12
+
+name=status not ready and counters
+kind=status
+line={"type":"status","cc1101Ready":false,"queueDrops":3,"bleNotifyFailures":7,"decodeRows":123456,"decodeFrames":4294967295}
+cc1101Ready=false
+queueDrops=3
+bleNotifyFailures=7
+decodeRows=123456
+decodeFrames=4294967295
