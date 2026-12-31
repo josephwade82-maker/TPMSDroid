@@ -8,7 +8,7 @@ if [ "$(id -u)" -eq 0 ]; then
   exit 1
 fi
 
-FORGEJO_URL="${FORGEJO_URL:-http://umbrel.local:8101/}"
+FORGEJO_URL="${FORGEJO_URL:-http://127.0.0.1:8101/}"
 RUNNER_VERSION="${RUNNER_VERSION:-12.13.3}"
 RUNNER_LABEL="${RUNNER_LABEL:-ubuntu-latest:docker://node:24-bookworm}"
 DIR="$HOME/forgejo-runner"
